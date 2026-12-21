@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Safety Greece — Research, Governance &amp; Community</title>
+  <meta
+    name="description"
+    content="An independent community connecting people in Greece and the diaspora to understand and reduce risks from increasingly capable AI systems through research, education, technical experimentation, and governance."
+  />
+  <meta property="og:title" content="AI Safety Greece" />
+  <meta
+    property="og:description"
+    content="Connecting people in Greece to understand and reduce risks from increasingly capable AI systems."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f4f7fa;
+      --surface: #ffffff;
+      --ink: #0f2333;
+      --ink-muted: #4a6275;
+      --ink-soft: #6e8596;
+      --border: #dce5ec;
+      --border-strong: #b8cad8;
+      --accent: #235473;
+      --accent-hover: #183d55;
+      --accent-soft: #eef4f8;
+      --accent-line: #c2d6e3;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --max-w: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 100;
+      font-size: 14px;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: var(--radius);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      transition: color 0.16s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: var(--radius);
+      background-color: var(--accent);
+      color: #ffffff !important;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    h1, h2, h3 {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--ink-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 76px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .hero p.lead {
+      font-size: 17.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+    }
+
+    .hero-card-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glance-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .glance-label {
+      color: var(--ink-soft);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding-top: 2px;
+    }
+
+    .glance-value {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    /* Editorial split layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.45fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .editorial-split h2 {
+      font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .editorial-lead {
+      font-size: 16.5px;
+      color: var(--ink);
+      line-height: 1.72;
+      margin-bottom: 18px;
+    }
+
+    .editorial-body {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.72;
+      margin-bottom: 24px;
+    }
+
+    .contrast-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .contrast-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .contrast-box h3 {
+      font-family: "Inter", sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .contrast-box p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .pillar-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .pillar-fit {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .pillar-fit strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      list-style: none;
+      margin: 4px 0 6px;
+    }
+
+    .pillar-tags li {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
+    .pillar-tags li:not(:last-child)::after {
+      content: "·";
+      margin: 0 7px;
+      color: var(--border-strong);
+    }
+
+    /* Technical Focus Interactive Panel */
+    .focus-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .focus-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      overflow-x: auto;
+    }
+
+    .focus-tab {
+      flex: 1;
+      min-width: 190px;
+      padding: 16px 22px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      border-bottom: 2px solid transparent;
+      font-family: "Inter", sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .focus-tab:last-child {
+      border-right: none;
+    }
+
+    .focus-tab:hover {
+      color: var(--ink);
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .focus-tab[aria-selected="true"] {
+      background-color: var(--surface);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .focus-tab span {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-bottom: 3px;
+      font-weight: 400;
+    }
+
+    .focus-panel {
+      padding: 36px;
+      display: none;
+    }
+
+    .focus-panel.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .focus-panel h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .focus-panel p {
+      color: var(--ink-muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .focus-why {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: var(--accent-soft);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .focus-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .focus-diagram {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .focus-diagram svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+
+    .focus-list {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .focus-list-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .focus-list ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .focus-list li {
+      font-size: 13.5px;
+      color: var(--ink);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .focus-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    /* Starting Activities */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 24px 0 0;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-cadence {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
+    .activity-card h3 {
+      font-size: 1.35rem;
+      line-height: 1.28;
+    }
+
+    .activity-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* Curated Starter Resources */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .resource-card:hover {
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .resource-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .resource-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .resource-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-weight: 500;
+      font-size: 15.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: var(--ink-soft);
+      transition: transform 0.18s ease;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      padding: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+
+    /* Join Form */
+    .join-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .join-steps {
+      list-style: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .join-steps li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .join-steps .step-idx {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .join-steps strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .form-hint {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 52px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .editorial-split,
+      .pillars-grid,
+      .activities-grid,
+      .join-layout,
+      .focus-panel.active {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 64px 0 56px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .focus-panel {
+        padding: 24px;
+      }
+
+      .form-card {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        display: none;
+      }
+
+      .contrast-strip,
+      .resources-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="AI Safety Greece home">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="27" height="27" rx="4" stroke="#235473" stroke-width="1.5" />
+          <path d="M8.5 22L16 9.5L23.5 22" stroke="#0F2333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="11.5" y1="17.5" x2="20.5" y2="17.5" stroke="#235473" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="16" cy="9.5" r="1.8" fill="#235473" />
+        </svg>
+        <span>AI Safety Greece</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary navigation">
+          <a href="#why" data-i18n="nav_why">Why AI Safety</a>
+          <a href="#pillars" data-i18n="nav_pillars">Pillars</a>
+          <a href="#technical-focus" data-i18n="nav_focus">Technical Focus</a>
+          <a href="#activities" data-i18n="nav_activities">Activities</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="el" aria-pressed="false">ΕΛ</button>
+        </div>
+
+        <a href="#join" class="nav-cta" data-i18n="nav_join">Join</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-meta" data-i18n="hero_pill">Forming Founding Cohort · Online-First · Greece &amp; Diaspora</p>
+          <h1 data-i18n="hero_title">Understanding and reducing risks from increasingly capable AI systems.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            AI Safety Greece is a small, independent community connecting researchers,
+            engineers, students, and policy thinkers across Greece through research,
+            education, technical experimentation, and governance.
+          </p>
+          <div class="hero-actions">
+            <a href="#join" class="btn btn-primary" data-i18n="hero_cta_primary">Join the founding cohort</a>
+            <a href="#activities" class="btn btn-ghost" data-i18n="hero_cta_secondary">See how we start</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Community overview">
+          <div class="hero-card-title" data-i18n="glance_title">At a Glance</div>
+          <ul class="glance-list">
+            <li class="glance-item">
+              <span class="glance-label" data-i18n="glance_k1">Stage</span>
+              <span class="glance-value" data-i18n="glance_v1">Gathering our first 5–10 active founding members</span>
+            </li>
+            <li class="glance-item">
+              <span class="glance-label" data-i18n="glance_k2">Format</span>
+              <span class="glance-value" data-i18n="glance_v2">Online-first across Greece &amp; diaspora, with local city meetups</span>
+            </li>
+            <li class="glance-item">
+              <span class="glance-label" data-i18n="glance_k3">Core Strength</span>
+              <span class="glance-value" data-i18n="glance_v3">Evaluations, interpretability, controlled experiments &amp; EU governance</span>
+            </li>
+            <li class="glance-item">
+              <span class="glance-label" data-i18n="glance_k4">First Pilot</span>
+              <span class="glance-value" data-i18n="glance_v4">Structured study cohort &amp; weekend technical sprint</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- What we mean by AI Safety & Why Greece -->
+    <section id="why" aria-labelledby="why-heading">
+      <div class="container editorial-split">
+        <div>
+          <span class="eyebrow" data-i18n="why_eyebrow">Why This Matters</span>
+          <h2 id="why-heading" data-i18n="why_title">A dedicated, empirical voice for AI safety in Greece</h2>
+        </div>
+
+        <div>
+          <p class="editorial-lead" data-i18n="why_lead">
+            As AI systems become more general, autonomous, and deeply integrated into
+            critical infrastructure, our ability to build capable models is outpacing our
+            ability to understand, verify, and reliably steer them.
+          </p>
+          <p class="editorial-body" data-i18n="why_body">
+            Greece has strong computer science, mathematics, and policy talent across
+            Athens, Thessaloniki, regional universities, research centers, and the global
+            diaspora—and is investing rapidly in national AI compute and deployment. Yet
+            there has been no independent local hub focused specifically on technical AI
+            safety and frontier governance. We exist to close that gap calmly and
+            rigorously, connected to the wider European AI safety ecosystem.
+          </p>
+
+          <div class="contrast-strip">
+            <div class="contrast-box">
+              <h3 data-i18n="contrast_1_title">What we focus on</h3>
+              <p data-i18n="contrast_1_body">
+                Technical alignment, behavioral evaluations, interpretability, agent
+                reliability, systemic risks, and frontier governance frameworks such as
+                the EU AI Act.
+              </p>
+            </div>
+            <div class="contrast-box">
+              <h3 data-i18n="contrast_2_title">How we operate</h3>
+              <p data-i18n="contrast_2_body">
+                Independent, non-commercial, and research-oriented. We favor primary
+                papers, reproducible code, and honest uncertainty over hype or partisan
+                advocacy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section id="pillars" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="pillars_eyebrow">Three Complementary Pillars</span>
+          <h2 id="pillars-heading" data-i18n="pillars_title">How we organize our work</h2>
+          <p data-i18n="pillars_sub">
+            Reducing risks from advanced AI requires technical understanding, sound
+            institutions, and an accessible path for new contributors.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-meta">
+              <span>01</span>
+              <span data-i18n="p1_meta">Research &amp; Engineering</span>
+            </div>
+            <h3 data-i18n="p1_title">Technical AI Safety</h3>
+            <p data-i18n="p1_body">
+              Empirical and theoretical work on understanding, testing, and steering AI
+              systems—with particular emphasis on evaluations, interpretability, and
+              controlled experiments.
+            </p>
+            <ul class="pillar-tags">
+              <li>Evaluations</li>
+              <li>Interpretability</li>
+              <li>Alignment</li>
+              <li>Robustness</li>
+              <li>Agent Safety</li>
+            </ul>
+            <div class="pillar-fit">
+              <strong data-i18n="fit_label">Fits:</strong>
+              <span data-i18n="p1_fit">ML engineers, CS/math students, researchers, and builders.</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-meta">
+              <span>02</span>
+              <span data-i18n="p2_meta">Institutions &amp; Law</span>
+            </div>
+            <h3 data-i18n="p2_title">AI Governance &amp; Policy</h3>
+            <p data-i18n="p2_body">
+              Examining how regulation, institutional preparedness, security standards,
+              and international coordination can manage frontier AI capabilities
+              responsibly.
+            </p>
+            <ul class="pillar-tags">
+              <li>Frontier Governance</li>
+              <li>EU AI Act</li>
+              <li>Security</li>
+              <li>Preparedness</li>
+              <li>Coordination</li>
+            </ul>
+            <div class="pillar-fit">
+              <strong data-i18n="fit_label">Fits:</strong>
+              <span data-i18n="p2_fit">Lawyers, policy analysts, economists, and public-sector thinkers.</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-meta">
+              <span>03</span>
+              <span data-i18n="p3_meta">Field-Building</span>
+            </div>
+            <h3 data-i18n="p3_title">Education &amp; Community</h3>
+            <p data-i18n="p3_body">
+              Lowering the barrier to entry across Greece through structured reading
+              groups, introductory workshops, guest speakers, mentorship, and student
+              initiatives.
+            </p>
+            <ul class="pillar-tags">
+              <li>Reading Groups</li>
+              <li>Workshops</li>
+              <li>Speakers</li>
+              <li>Mentorship</li>
+              <li>Student Groups</li>
+            </ul>
+            <div class="pillar-fit">
+              <strong data-i18n="fit_label">Fits:</strong>
+              <span data-i18n="p3_fit">Curious newcomers, students, educators, and organizers.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Focus Interactive Dossier -->
+    <section id="technical-focus" aria-labelledby="focus-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="focus_eyebrow">Technical Emphasis</span>
+          <h2 id="focus-heading" data-i18n="focus_title">Where small teams can do high-signal empirical work</h2>
+          <p data-i18n="focus_sub">
+            You do not need a frontier compute cluster to contribute meaningfully to AI
+            safety. Our technical pillar focuses on three empirical areas where careful
+            methodology creates outsized value.
+          </p>
+        </div>
+
+        <div class="focus-shell">
+          <div class="focus-tabs" role="tablist" aria-label="Technical focus areas">
+            <button
+              class="focus-tab"
+              role="tab"
+              id="tab-evals"
+              aria-selected="true"
+              aria-controls="panel-evals"
+              type="button"
+            >
+              <span>01 / Measurement</span>
+              <strong style="font-weight: 500;" data-i18n="tab_evals">Evaluations</strong>
+            </button>
+            <button
+              class="focus-tab"
+              role="tab"
+              id="tab-interp"
+              aria-selected="false"
+              aria-controls="panel-interp"
+              type="button"
+            >
+              <span>02 / Internals</span>
+              <strong style="font-weight: 500;" data-i18n="tab_interp">Interpretability</strong>
+            </button>
+            <button
+              class="focus-tab"
+              role="tab"
+              id="tab-experiments"
+              aria-selected="false"
+              aria-controls="panel-experiments"
+              type="button"
+            >
+              <span>03 / Method</span>
+              <strong style="font-weight: 500;" data-i18n="tab_exp">Controlled Experiments</strong>
+            </button>
+          </div>
+
+          <!-- Panel 1: Evaluations -->
+          <div class="focus-panel active" id="panel-evals" role="tabpanel" aria-labelledby="tab-evals">
+            <div>
+              <h3 data-i18n="eval_h">Behavioral &amp; Capability Evaluations</h3>
+              <p data-i18n="eval_p1">
+                Designing rigorous, reproducible tests to measure dangerous capabilities,
+                failure modes, and misalignment in language models and tool-using agents
+                before deployment.
+              </p>
+              <p data-i18n="eval_p2">
+                Good evaluations turn vague worries into concrete, auditable evidence that
+                both engineers and policymakers can act on.
+              </p>
+              <div class="focus-why" data-i18n="eval_why">
+                <strong>Why it fits a lean hub:</strong> High-impact evaluation harnesses
+                depend on sharp experimental design and software engineering—not huge GPU
+                budgets.
+              </div>
+            </div>
+
+            <div class="focus-side">
+              <div class="focus-diagram" aria-hidden="true">
+                <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="26" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.2" />
+                  <text x="46" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F2333">SCENARIO</text>
+                  <text x="46" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4A6275">Prompts / Tools</text>
+                  <path d="M86 48H116" stroke="#235473" stroke-width="1.4" />
+                  <path d="M112 44L117 48L112 52" stroke="#235473" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="120" y="22" width="80" height="52" rx="4" fill="#EEF4F8" stroke="#235473" stroke-width="1.3" />
+                  <text x="160" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#235473">MODEL /</text>
+                  <text x="160" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#235473">AGENT</text>
+                  <path d="M202 48H232" stroke="#235473" stroke-width="1.4" />
+                  <path d="M228 44L233 48L228 52" stroke="#235473" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="236" y="26" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.2" />
+                  <text x="274" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F2333">GRADER</text>
+                  <text x="274" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4A6275">Risk Signal</text>
+                </svg>
+              </div>
+
+              <div class="focus-list">
+                <div class="focus-list-title" data-i18n="example_dirs">Example Research Directions</div>
+                <ul>
+                  <li data-i18n="eval_l1">Agentic safety and multi-step tool-use stress testing</li>
+                  <li data-i18n="eval_l2">Benchmarks for sycophancy, deception, and reward hacking</li>
+                  <li data-i18n="eval_l3">Robustness under distribution shift and adversarial prompting</li>
+                  <li data-i18n="eval_l4">Open-source evaluation suites for open-weight and Greek-language models</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Interpretability -->
+          <div class="focus-panel" id="panel-interp" role="tabpanel" aria-labelledby="tab-interp">
+            <div>
+              <h3 data-i18n="interp_h">Mechanistic &amp; Representation Interpretability</h3>
+              <p data-i18n="interp_p1">
+                Inspecting internal activations, circuits, and features inside neural
+                networks to understand how models represent concepts and arrive at
+                outputs.
+              </p>
+              <p data-i18n="interp_p2">
+                Pairing behavioral testing with internal diagnostics helps verify whether
+                a model is genuinely aligned or merely appearing safe on the surface.
+              </p>
+              <div class="focus-why" data-i18n="interp_why">
+                <strong>Why it fits a lean hub:</strong> Open-weight models and modern
+                interpretability tooling allow small groups to run real white-box studies
+                on modest GPUs.
+              </div>
+            </div>
+
+            <div class="focus-side">
+              <div class="focus-diagram" aria-hidden="true">
+                <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="48" cy="28" r="7" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.3" />
+                  <circle cx="48" cy="48" r="7" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.3" />
+                  <circle cx="48" cy="68" r="7" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.3" />
+                  <line x1="55" y1="28" x2="123" y2="38" stroke="#B8CAD8" stroke-width="1.1" />
+                  <line x1="55" y1="48" x2="123" y2="38" stroke="#235473" stroke-width="1.6" />
+                  <line x1="55" y1="68" x2="123" y2="60" stroke="#B8CAD8" stroke-width="1.1" />
+                  <circle cx="130" cy="38" r="9" fill="#EEF4F8" stroke="#235473" stroke-width="1.5" />
+                  <circle cx="130" cy="60" r="7" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.3" />
+                  <line x1="139" y1="38" x2="212" y2="48" stroke="#235473" stroke-width="1.6" stroke-dasharray="3 3" />
+                  <rect x="216" y="26" width="92" height="44" rx="4" fill="#FFFFFF" stroke="#235473" stroke-width="1.2" />
+                  <text x="262" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#235473">PROBE /</text>
+                  <text x="262" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4A6275">Causal Check</text>
+                </svg>
+              </div>
+
+              <div class="focus-list">
+                <div class="focus-list-title" data-i18n="example_dirs">Example Research Directions</div>
+                <ul>
+                  <li data-i18n="interp_l1">Linear probes and sparse feature analysis on open-weight LLMs</li>
+                  <li data-i18n="interp_l2">Activation patching and causal intervention studies</li>
+                  <li data-i18n="interp_l3">Monitoring internal representations for unfaithful chain-of-thought</li>
+                  <li data-i18n="interp_l4">Replicating foundational mechanistic interpretability papers together</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Controlled Experiments -->
+          <div class="focus-panel" id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments">
+            <div>
+              <h3 data-i18n="exp_h">Controlled Empirical Experiments</h3>
+              <p data-i18n="exp_p1">
+                Treating AI safety claims as falsifiable scientific hypotheses—built
+                around clean baselines, isolated variables, ablations, and transparent
+                reporting of negative results.
+              </p>
+              <p data-i18n="exp_p2">
+                Well-scoped empirical experiments make ideal weekend research sprints,
+                university thesis topics, and open collaborative repositories.
+              </p>
+              <div class="focus-why" data-i18n="exp_why">
+                <strong>Why it fits a lean hub:</strong> Clear experimental discipline
+                lets 2–4 collaborators ship credible, verifiable artifacts within a single
+                weekend or semester.
+              </div>
+            </div>
+
+            <div class="focus-side">
+              <div class="focus-diagram" aria-hidden="true">
+                <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="14" y="18" width="128" height="24" rx="4" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.2" />
+                  <text x="24" y="34" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A6275">BASELINE</text>
+                  <rect x="88" y="25" width="44" height="10" rx="2" fill="#DCE5EC" />
+                  <rect x="14" y="54" width="128" height="24" rx="4" fill="#EEF4F8" stroke="#235473" stroke-width="1.2" />
+                  <text x="24" y="70" font-family="JetBrains Mono, monospace" font-size="9" fill="#235473">INTERVENTION</text>
+                  <rect x="108" y="61" width="24" height="10" rx="2" fill="#235473" />
+                  <path d="M150 48H186" stroke="#235473" stroke-width="1.4" />
+                  <path d="M182 44L187 48L182 52" stroke="#235473" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="192" y="24" width="114" height="48" rx="4" fill="#FFFFFF" stroke="#B8CAD8" stroke-width="1.2" />
+                  <text x="249" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F2333">ABLATION &amp;</text>
+                  <text x="249" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4A6275">Reproducible Delta</text>
+                </svg>
+              </div>
+
+              <div class="focus-list">
+                <div class="focus-list-title" data-i18n="example_dirs">Example Research Directions</div>
+                <ul>
+                  <li data-i18n="exp_l1">Small-scale model organisms of misalignment in controlled setups</li>
+                  <li data-i18n="exp_l2">Comparative ablations of safety guardrails and monitoring methods</li>
+                  <li data-i18n="exp_l3">Independent reproducibility audits of recent AI safety papers</li>
+                  <li data-i18n="exp_l4">Weekend research sprints producing open notebooks and datasets</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Starting Activities -->
+    <section id="activities" aria-labelledby="activities-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="act_eyebrow">How We Start</span>
+          <h2 id="activities-heading" data-i18n="act_title">Concrete first activities, not bureaucracy</h2>
+          <p data-i18n="act_sub">
+            Inspired by successful European chapters, we are starting small and focused—putting
+            thoughtful people in the same room and shipping real sessions before
+            formalizing anything heavier.
+          </p>
+        </div>
+
+        <div class="activities-grid">
+          <article class="activity-card">
+            <span class="activity-cadence" data-i18n="act1_cadence">Pilot 01 · Online-First</span>
+            <h3 data-i18n="act1_title">Structured Study Cohort</h3>
+            <p data-i18n="act1_body">
+              A 6–8 week small-group reading and discussion cohort using open, proven
+              curricula (such as BlueDot Impact or AI Safety Atlas) across both technical
+              safety and AI governance tracks.
+            </p>
+          </article>
+
+          <article class="activity-card">
+            <span class="activity-cadence" data-i18n="act2_cadence">Pilot 02 · Hands-On</span>
+            <h3 data-i18n="act2_title">Weekend Technical Sprints</h3>
+            <p data-i18n="act2_body">
+              Forming Greek teams for 48-hour empirical hackathons (such as Apart
+              Research sprints) to build evaluations, interpretability notebooks, or
+              controlled experiments together.
+            </p>
+          </article>
+
+          <article class="activity-card">
+            <span class="activity-cadence" data-i18n="act3_cadence">Ongoing · Athens, Thessaloniki &amp; Online</span>
+            <h3 data-i18n="act3_title">1-on-1s &amp; Local Meetups</h3>
+            <p data-i18n="act3_body">
+              Informal introductory conversations to connect researchers, students, and
+              policy practitioners—growing into city meetups wherever an active local
+              cluster forms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem & Starter Reading -->
+    <section id="resources" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="res_eyebrow">International Ecosystem</span>
+          <h2 id="resources-heading" data-i18n="res_title">Useful starting points in the wider field</h2>
+          <p data-i18n="res_sub">
+            New to AI safety or looking for structured material right away? These open
+            international resources are where many European hubs begin.
+          </p>
+        </div>
+
+        <div class="resources-grid">
+          <a class="resource-card" href="https://aisafety.com" target="_blank" rel="noopener noreferrer">
+            <div class="resource-top">
+              <span class="resource-name">AISafety.com</span>
+              <span class="resource-tag" data-i18n="res1_tag">Field Directory</span>
+            </div>
+            <p class="resource-desc" data-i18n="res1_desc">
+              Global map of AI safety communities, self-study guides, events, fellowships,
+              and open roles.
+            </p>
+          </a>
+
+          <a class="resource-card" href="https://enais.co" target="_blank" rel="noopener noreferrer">
+            <div class="resource-top">
+              <span class="resource-name">European Network for AI Safety (ENAIS)</span>
+              <span class="resource-tag" data-i18n="res2_tag">European Network</span>
+            </div>
+            <p class="resource-desc" data-i18n="res2_desc">
+              Connects local European chapters, researchers, and policy practitioners
+              working across the continent.
+            </p>
+          </a>
+
+          <a class="resource-card" href="https://bluedot.org" target="_blank" rel="noopener noreferrer">
+            <div class="resource-top">
+              <span class="resource-name">BlueDot Impact</span>
+              <span class="resource-tag" data-i18n="res3_tag">Open Curricula</span>
+            </div>
+            <p class="resource-desc" data-i18n="res3_desc">
+              Widely used Technical AI Safety and AI Governance syllabi suitable for both
+              self-study and local cohorts.
+            </p>
+          </a>
+
+          <a class="resource-card" href="https://apartresearch.com" target="_blank" rel="noopener noreferrer">
+            <div class="resource-top">
+              <span class="resource-name">Apart Research</span>
+              <span class="resource-tag" data-i18n="res4_tag">Research Sprints</span>
+            </div>
+            <p class="resource-desc" data-i18n="res4_desc">
+              Regular 48-hour AI safety hackathons and collaborative research sprints in
+              evaluations, interpretability, and governance.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container editorial-split">
+        <div>
+          <span class="eyebrow" data-i18n="faq_eyebrow">Common Questions</span>
+          <h2 id="faq-heading" data-i18n="faq_title">What to expect</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq1_q">Do I need a PhD or ML background to join?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" data-i18n="faq1_a">
+              No. While our technical pillar welcomes ML researchers, engineers, and CS/math
+              students, AI safety also needs people from law, public policy, security,
+              economics, and students who are just starting to read the field. Curiosity and
+              intellectual honesty matter more than formal credentials.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq2_q">Do I need to be based in Athens?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" data-i18n="faq2_a">
+              No. Our initial study cohort and working groups are online-first so people in
+              Thessaloniki, Patras, Crete, across Greece, and in the Greek diaspora abroad
+              can participate equally. In-person meetups will follow wherever local clusters
+              form.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq3_q">How is this different from general AI developer meetups or AI ethics?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" data-i18n="faq3_a">
+              Greece already has great applied AI developer groups. AI Safety Greece
+              complements them by focusing specifically on alignment, evaluations,
+              interpretability, robustness, and governance of increasingly capable and
+              autonomous AI systems—rather than product tutorials or general AI hype.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq4_q">Is AI Safety Greece affiliated with any company or political party?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" data-i18n="faq4_a">
+              No. It is an independent, non-commercial grassroots community initiative open
+              to anyone interested in rigorous, good-faith inquiry into AI safety and
+              governance.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq5_q">What happens after I express interest below?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" data-i18n="faq5_a">
+              We will reach out personally for a brief 15–20 minute introductory chat or
+              share details once our first founding cohort and chat channel open. No
+              newsletters or spam—only relevant updates.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Form -->
+    <section id="join" aria-labelledby="join-heading">
+      <div class="container join-layout">
+        <div>
+          <span class="eyebrow" data-i18n="join_eyebrow">Get Involved</span>
+          <h2 id="join-heading" style="font-size: clamp(1.75rem, 3vw, 2.3rem); line-height: 1.2; margin-bottom: 14px;" data-i18n="join_title">
+            Start with a conversation
+          </h2>
+          <p style="color: var(--ink-muted);" data-i18n="join_body">
+            We are assembling our founding group for the first reading cohort and technical
+            sprint. Leave a quick note below—whether you want to co-organize, join a study
+            group, or just stay informed.
+          </p>
+
+          <ol class="join-steps">
+            <li>
+              <span class="step-idx">01</span>
+              <span data-i18n="step1"><strong>Share your focus</strong> — pick your pillar and where you are based.</span>
+            </li>
+            <li>
+              <span class="step-idx">02</span>
+              <span data-i18n="step2"><strong>Quick intro chat</strong> — optional 15–20 min call with the founding organizer.</span>
+            </li>
+            <li>
+              <span class="step-idx">03</span>
+              <span data-i18n="step3"><strong>Join the first pilot</strong> — small-group reading cohort or weekend evaluation sprint.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!--
+          To collect real submissions:
+          1. Create a free Formspree form (https://formspree.io) or Tally form.
+          2. Put your Formspree endpoint in action="https://formspree.io/f/YOUR_FORM_ID".
+        -->
+        <form class="form-card" id="interest-form" action="" method="POST" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name" data-i18n="f_name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+
+            <div class="field">
+              <label for="email" data-i18n="f_email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="field">
+              <label for="pillar" data-i18n="f_pillar">Primary Pillar</label>
+              <select id="pillar" name="pillar" required>
+                <option value="" disabled selected data-i18n="f_select_one">Select one</option>
+                <option value="Technical AI Safety" data-i18n="opt_tech">Technical AI Safety</option>
+                <option value="AI Governance & Policy" data-i18n="opt_gov">AI Governance &amp; Policy</option>
+                <option value="Education & Community" data-i18n="opt_edu">Education &amp; Community</option>
+                <option value="Exploring across pillars" data-i18n="opt_all">Exploring across pillars</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="location" data-i18n="f_location">Based in</label>
+              <select id="location" name="location" required>
+                <option value="" disabled selected data-i18n="f_select_loc">Select location</option>
+                <option value="Athens" data-i18n="loc_athens">Athens</option>
+                <option value="Thessaloniki" data-i18n="loc_thess">Thessaloniki</option>
+                <option value="Elsewhere in Greece" data-i18n="loc_greece">Elsewhere in Greece</option>
+                <option value="Greek Diaspora / Abroad" data-i18n="loc_diaspora">Greek Diaspora / Abroad</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="involvement" data-i18n="f_involvement">How would you like to be involved?</label>
+              <select id="involvement" name="involvement" required>
+                <option value="" disabled selected data-i18n="f_select_one">Select one</option>
+                <option value="Join the first study cohort" data-i18n="inv_cohort">Join the first study cohort</option>
+                <option value="Collaborate on a technical sprint / experiment" data-i18n="inv_sprint">Collaborate on a technical sprint / experiment</option>
+                <option value="Help co-organize / founding core" data-i18n="inv_core">Help co-organize as part of the founding core</option>
+                <option value="Stay informed about future events" data-i18n="inv_updates">Stay informed about future events</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="note" data-i18n="f_note">Background or interest (optional)</label>
+              <textarea
+                id="note"
+                name="note"
+                placeholder="Briefly share your background, research or policy interests, or a link (GitHub / LinkedIn / website)."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span class="form-hint" data-i18n="f_hint">Low-volume updates only. Never shared.</span>
+            <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="f_submit">Express interest</button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">AI Safety Greece · Independent, non-commercial community initiative</span>
+      <div class="footer-links">
+        <a href="#why" data-i18n="nav_why">Why AI Safety</a>
+        <a href="#pillars" data-i18n="nav_pillars">Pillars</a>
+        <a href="#resources" data-i18n="footer_res">Resources</a>
+        <a href="#join" data-i18n="nav_join">Join</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Technical Focus tab switcher (with arrow-key accessibility) ---
+    const tabs = Array.from(document.querySelectorAll(".focus-tab"));
+    const panels = Array.from(document.querySelectorAll(".focus-panel"));
+
+    function activateTab(tab) {
+      const targetId = tab.getAttribute("aria-controls");
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = tabs[(index + 1) % tabs.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+          activateTab(prev);
+          prev.focus();
+        }
+      });
+    });
+
+    // --- Bilingual EN / ΕΛ dictionary ---
+    const translations = {
+      el: {
+        nav_why: "Γιατί Ασφάλεια ΤΝ",
+        nav_pillars: "Πυλώνες",
+        nav_focus: "Τεχνική Εστίαση",
+        nav_activities: "Δράσεις",
+        nav_faq: "Συχνές Ερωτήσεις",
+        nav_join: "Συμμετοχή",
+        hero_pill: "Σχηματισμός Ιδρυτικής Ομάδας · Online-First · Ελλάδα & Διασπορά",
+        hero_title: "Κατανοώντας και μειώνοντας τους κινδύνους από ολοένα και πιο ικανά συστήματα ΤΝ.",
+        hero_lead:
+          "Το AI Safety Greece είναι μια μικρή, ανεξάρτητη κοινότητα που συνδέει ερευνητές, μηχανικούς, φοιτητές και ανθρώπους της πολιτικής στην Ελλάδα και τη διασπορά μέσα από έρευνα, εκπαίδευση, τεχνικό πειραματισμό και διακυβέρνηση.",
+        hero_cta_primary: "Συμμετοχή στην ιδρυτική ομάδα",
+        hero_cta_secondary: "Πώς ξεκινάμε",
+        glance_title: "Με μια ματιά",
+        glance_k1: "Στάδιο",
+        glance_v1: "Συγκρότηση των πρώτων 5–10 ενεργών ιδρυτικών μελών",
+        glance_k2: "Μορφή",
+        glance_v2: "Online-first σε όλη την Ελλάδα & τη διασπορά, με τοπικές συναντήσεις",
+        glance_k3: "Εστίαση",
+        glance_v3: "Αξιολογήσεις, ερμηνευσιμότητα, ελεγχόμενα πειράματα & διακυβέρνηση ΕΕ",
+        glance_k4: "Πρώτος Κύκλος",
+        glance_v4: "Δομημένη ομάδα μελέτης & τεχνικό sprint Σαββατοκύριακου",
+        why_eyebrow: "Γιατί έχει σημασία",
+        why_title: "Μια ανεξάρτητη, εμπειρική φωνή για την ασφάλεια της ΤΝ στην Ελλάδα",
+        why_lead:
+          "Καθώς τα συστήματα Τεχνητής Νοημοσύνης γίνονται πιο γενικά, αυτόνομα και ενσωματώνονται σε κρίσιμες υποδομές, η ικανότητά μας να κατασκευάζουμε ισχυρά μοντέλα προηγείται της ικανότητάς μας να τα κατανοούμε, να τα ελέγχουμε και να τα ευθυγραμμίζουμε αξιόπιστα.",
+        why_body:
+          "Η Ελλάδα διαθέτει ισχυρό ταλέντο στην πληροφορική, τα μαθηματικά και τη δημόσια πολιτική σε Αθήνα, Θεσσαλονίκη, περιφερειακά πανεπιστήμια, ερευνητικά κέντρα και τη διασπορά—και επενδύει ραγδαία σε εθνικές υποδομές ΤΝ. Ωστόσο, δεν υπήρχε μέχρι σήμερα ένας ανεξάρτητος τοπικός κόμβος αφιερωμένος ειδικά στην τεχνική ασφάλεια και τη διακυβέρνηση συστημάτων αιχμής. Στόχος μας είναι να καλύψουμε αυτό το κενό με ηρεμία και επιστημονική αυστηρότητα, σε σύνδεση με το ευρύτερο ευρωπαϊκό οικοσύστημα.",
+        contrast_1_title: "Σε τι εστιάζουμε",
+        contrast_1_body:
+          "Τεχνική ευθυγράμμιση (alignment), συμπεριφορικές αξιολογήσεις, ερμηνευσιμότητα, αξιοπιστία πρακτόρων, συστημικούς κινδύνους και πλαίσια διακυβέρνησης όπως ο Ευρωπαϊκός Κανονισμός για την ΤΝ (EU AI Act).",
+        contrast_2_title: "Πώς λειτουργούμε",
+        contrast_2_body:
+          "Ανεξάρτητα, μη εμπορικά και ερευνητικά. Προτιμούμε πρωτογενείς δημοσιεύσεις, αναπαραγώγιμο κώδικα και ειλικρινή αβεβαιότητα αντί για υπερβολές ή κομματικές τοποθετήσεις.",
+        pillars_eyebrow: "Τρεις Συμπληρωματικοί Πυλώνες",
+        pillars_title: "Πώς οργανώνουμε τη δουλειά μας",
+        pillars_sub:
+          "Η μείωση των κινδύνων από προηγμένα συστήματα ΤΝ απαιτεί τεχνική κατανόηση, ανθεκτικούς θεσμούς και προσβάσιμες διαδρομές για νέα μέλη.",
+        p1_meta: "Έρευνα & Μηχανική",
+        p1_title: "Τεχνική Ασφάλεια ΤΝ",
+        p1_body:
+          "Εμπειρική και θεωρητική δουλειά για την κατανόηση, τον έλεγχο και την καθοδήγηση συστημάτων ΤΝ—με ιδιαίτερη έμφαση σε αξιολογήσεις, ερμηνευσιμότητα και ελεγχόμενα πειράματα.",
+        fit_label: "Απευθύνεται σε:",
+        p1_fit: "Μηχανικούς ML, φοιτητές Πληροφορικής/Μαθηματικών και ερευνητές.",
+        p2_meta: "Θεσμοί & Δίκαιο",
+        p2_title: "Διακυβέρνηση & Πολιτική ΤΝ",
+        p2_body:
+          "Μελέτη του πώς η ρύθμιση, η θεσμική ετοιμότητα, τα πρότυπα ασφάλειας και ο διεθνής συντονισμός μπορούν να διαχειριστούν υπεύθυνα συστήματα ΤΝ αιχμής.",
+        p2_fit: "Νομικούς, αναλυτές πολιτικής, οικονομολόγους και στελέχη δημόσιας διοίκησης.",
+        p3_meta: "Ανάπτυξη Κοινότητας",
+        p3_title: "Εκπαίδευση & Κοινότητα",
+        p3_body:
+          "Μείωση των εμποδίων εισόδου στην Ελλάδα μέσα από οργανωμένες ομάδες ανάγνωσης, εισαγωγικά εργαστήρια, ομιλίες, καθοδήγηση και φοιτητικές πρωτοβουλίες.",
+        p3_fit: "Ενδιαφερόμενους αρχάριους, φοιτητές, εκπαιδευτικούς και συντονιστές.",
+        focus_eyebrow: "Τεχνική Έμφαση",
+        focus_title: "Πού μπορούν μικρές ομάδες να παράγουν ουσιαστική εμπειρική έρευνα",
+        focus_sub:
+          "Δεν χρειάζεται τεράστια υπολογιστική ισχύς για ουσιαστική συνεισφορά στην ασφάλεια της ΤΝ. Ο τεχνικός μας πυλώνας εστιάζει σε τρεις εμπειρικούς τομείς όπου η προσεκτική μεθοδολογία έχει μεγάλη αξία.",
+        tab_evals: "Αξιολογήσεις",
+        tab_interp: "Ερμηνευσιμότητα",
+        tab_exp: "Ελεγχόμενα Πειράματα",
+        eval_h: "Αξιολογήσεις Συμπεριφοράς & Ικανοτήτων",
+        eval_p1:
+          "Σχεδιασμός αξιόπιστων, αναπαραγώγιμων δοκιμών για τον εντοπισμό επικίνδυνων ικανοτήτων, σφαλμάτων και αποκλίσεων σε γλωσσικά μοντέλα και αυτόνομους πράκτορες πριν από την ανάπτυξή τους.",
+        eval_p2:
+          "Οι καλές αξιολογήσεις μετατρέπουν γενικές ανησυχίες σε συγκεκριμένα, ελέγξιμα δεδομένα αξιοποιήσιμα από μηχανικούς και θεσμούς.",
+        eval_why:
+          "<strong>Γιατί ταιριάζει σε μια ευέλικτη κοινότητα:</strong> Οι αξιόπιστες σουίτες αξιολόγησης βασίζονται στον καλό πειραματικό σχεδιασμό και τη μηχανική λογισμικού—όχι σε τεράστιους προϋπολογισμούς GPU.",
+        example_dirs: "Ενδεικτικές Κατευθύνσεις Έρευνας",
+        eval_l1: "Δοκιμές αντοχής (stress testing) σε αυτόνομους πράκτορες και χρήση εργαλείων",
+        eval_l2: "Benchmarks για κολακεία (sycophancy), παραπλάνηση και reward hacking",
+        eval_l3: "Ανθεκτικότητα υπό μεταβολές κατανομής και αντιπαραθετικά prompts",
+        eval_l4: "Ανοιχτές σουίτες αξιολόγησης για open-weight μοντέλα και ελληνική γλώσσα",
+        interp_h: "Μηχανιστική Ερμηνευσιμότητα & Αναπαραστάσεις",
+        interp_p1:
+          "Εξέταση εσωτερικών ενεργοποιήσεων, κυκλωμάτων και χαρακτηριστικών μέσα στα νευρωνικά δίκτυα για να κατανοήσουμε πώς τα μοντέλα αναπαριστούν έννοιες και παράγουν αποφάσεις.",
+        interp_p2:
+          "Ο συνδυασμός εξωτερικών δοκιμών με εσωτερική επιθεώρηση βοηθά να ξεχωρίζουμε την πραγματική ευθυγράμμιση από την επιφανειακή συμμόρφωση.",
+        interp_why:
+          "<strong>Γιατί ταιριάζει σε μια ευέλικτη κοινότητα:</strong> Τα open-weight μοντέλα και τα σύγχρονα εργαλεία επιτρέπουν σε μικρές ομάδες να εκτελούν ουσιαστικές μελέτες με περιορισμένους πόρους.",
+        interp_l1: "Γραμμικοί ανιχνευτές (probes) και ανάλυση αραιών χαρακτηριστικών σε open-weight LLMs",
+        interp_l2: "Παρεμβάσεις ενεργοποιήσεων (activation patching) και αιτιώδεις έλεγχοι",
+        interp_l3: "Παρακολούθηση εσωτερικών αναπαραστάσεων για μη πιστό συλλογισμό",
+        interp_l4: "Αναπαραγωγή θεμελιωδών δημοσιεύσεων ερμηνευσιμότητας σε ομάδες μελέτης",
+        exp_h: "Ελεγχόμενα Εμπειρικά Πειράματα",
+        exp_p1:
+          "Αντιμετώπιση των υποθέσεων ασφάλειας ΤΝ ως ελέγξιμων επιστημονικών ερωτημάτων—με καθαρά baselines, απομονωμένες μεταβλητές, ablations και ειλικρινή καταγραφή αρνητικών αποτελεσμάτων.",
+        exp_p2:
+          "Τα στοχευμένα εμπειρικά πειράματα είναι ιδανικά για ερευνητικά sprints Σαββατοκύριακου, διπλωματικές εργασίες και ανοιχτά συνεργατικά αποθετήρια.",
+        exp_why:
+          "<strong>Γιατί ταιριάζει σε μια ευέλικτη κοινότητα:</strong> Η καθαρή πειραματική πειθαρχία επιτρέπει σε 2–4 συνεργάτες να παράγουν αξιόπιστα, επαληθεύσιμα αποτελέσματα μέσα σε ένα Σαββατοκύριακο ή εξάμηνο.",
+        exp_l1: "Μικρής κλίμακας «model organisms» απόκλισης σε ελεγχόμενο περιβάλλον",
+        exp_l2: "Συγκριτικά ablations μεθόδων προστασίας (guardrails) και παρακολούθησης",
+        exp_l3: "Ανεξάρτητοι έλεγχοι αναπαραγωγιμότητας πρόσφατων δημοσιεύσεων ασφάλειας ΤΝ",
+        exp_l4: "Ερευνητικά sprints με ανοιχτά notebooks και σύνολα δεδομένων",
+        act_eyebrow: "Πώς Ξεκινάμε",
+        act_title: "Συγκεκριμένες πρώτες δράσεις, χωρίς γραφειοκρατία",
+        act_sub:
+          "Με έμπνευση από επιτυχημένες ευρωπαϊκές κοινότητες, ξεκινάμε μικρά και στοχευμένα—φέρνοντας αξιόλογους ανθρώπους στο ίδιο τραπέζι πριν προχωρήσουμε σε πιο τυπικές δομές.",
+        act1_cadence: "Πιλοτικό 01 · Online-First",
+        act1_title: "Δομημένη Ομάδα Μελέτης",
+        act1_body:
+          "Μια ομάδα ανάγνωσης και συζήτησης 6–8 εβδομάδων βασισμένη σε ανοιχτά, δοκιμασμένα προγράμματα σπουδών (όπως BlueDot Impact ή AI Safety Atlas) σε τεχνική ασφάλεια και διακυβέρνηση.",
+        act2_cadence: "Πιλοτικό 02 · Πρακτικό",
+        act2_title: "Τεχνικά Sprints Σαββατοκύριακου",
+        act2_body:
+          "Συμμετοχή ελληνικών ομάδων σε 48ωρα ερευνητικά hackathons (όπως τα sprints του Apart Research) για τη δημιουργία αξιολογήσεων, notebooks ερμηνευσιμότητας ή ελεγχόμενων πειραμάτων.",
+        act3_cadence: "Διαρκές · Αθήνα, Θεσσαλονίκη & Online",
+        act3_title: "Συζητήσεις 1-προς-1 & Συναντήσεις",
+        act3_body:
+          "Άτυπες γνωριμίες που συνδέουν ερευνητές, φοιτητές και ανθρώπους της πολιτικής—εξελισσόμενες σε δια ζώσης συναντήσεις όπου σχηματίζεται τοπικός πυρήνας.",
+        res_eyebrow: "Διεθνές Οικοσύστημα",
+        res_title: "Χρήσιμες αφετηρίες στον ευρύτερο χώρο",
+        res_sub:
+          "Αν θέλετε να εξερευνήσετε δομημένο υλικό από σήμερα, αυτοί οι ανοιχτοί διεθνείς πόροι αποτελούν σημείο εκκίνησης για πολλές ευρωπαϊκές κοινότητες.",
+        res1_tag: "Κατάλογος Πεδίου",
+        res1_desc: "Παγκόσμιος χάρτης κοινοτήτων ασφάλειας ΤΝ, οδηγοί αυτομελέτης, εκδηλώσεις, υποτροφίες και θέσεις εργασίας.",
+        res2_tag: "Ευρωπαϊκό Δίκτυο",
+        res2_desc: "Συνδέει τοπικές ευρωπαϊκές ομάδες, ερευνητές και ειδικούς πολιτικής σε όλη την Ευρώπη.",
+        res3_tag: "Ανοιχτά Προγράμματα",
+        res3_desc: "Ευρέως χρησιμοποιούμενα syllabi Τεχνικής Ασφάλειας ΤΝ και Διακυβέρνησης, κατάλληλα για αυτομελέτη και τοπικές ομάδες.",
+        res4_tag: "Ερευνητικά Sprints",
+        res4_desc: "Τακτικά 48ωρα hackathons και ερευνητικά sprints σε αξιολογήσεις, ερμηνευσιμότητα και διακυβέρνηση.",
+        faq_eyebrow: "Συχνές Ερωτήσεις",
+        faq_title: "Τι να περιμένετε",
+        faq1_q: "Χρειάζεται να έχω διδακτορικό ή υπόβαθρο στο Machine Learning;",
+        faq1_a:
+          "Όχι. Ενώ ο τεχνικός πυλώνας απευθύνεται σε ερευνητές ML, μηχανικούς και φοιτητές Πληροφορικής/Μαθηματικών, η ασφάλεια της ΤΝ χρειάζεται εξίσου ανθρώπους από τη νομική, τη δημόσια πολιτική, την ασφάλεια και τα οικονομικά, καθώς και φοιτητές που μόλις γνωρίζουν το πεδίο.",
+        faq2_q: "Χρειάζεται να βρίσκομαι στην Αθήνα;",
+        faq2_a:
+          "Όχι. Η πρώτη ομάδα μελέτης και οι ομάδες εργασίας είναι online-first, ώστε να συμμετέχουν ισότιμα μέλη από Θεσσαλονίκη, Πάτρα, Κρήτη, όλη την Ελλάδα και την ελληνική διασπορά στο εξωτερικό.",
+        faq3_q: "Πώς διαφέρει από τις γενικές κοινότητες AI developers ή AI ethics;",
+        faq3_a:
+          "Η Ελλάδα διαθέτει ήδη αξιόλογες ομάδες εφαρμοσμένης ΤΝ. Το AI Safety Greece τις συμπληρώνει εστιάζοντας ειδικά στην ευθυγράμμιση, τις αξιολογήσεις, την ερμηνευσιμότητα, την ανθεκτικότητα και τη διακυβέρνηση ολοένα και πιο ικανών συστημάτων ΤΝ.",
+        faq4_q: "Συνδέεται το AI Safety Greece με κάποια εταιρεία ή πολιτικό κόμμα;",
+        faq4_a:
+          "Όχι. Πρόκειται για μια ανεξάρτητη, μη εμπορική πρωτοβουλία κοινότητας, ανοιχτή σε όσους ενδιαφέρονται για σοβαρή και καλόπιστη έρευνα γύρω από την ασφάλεια και τη διακυβέρνηση της ΤΝ.",
+        faq5_q: "Τι συμβαίνει αφού δηλώσω ενδιαφέρον;",
+        faq5_a:
+          "Θα επικοινωνήσουμε προσωπικά για μια σύντομη γνωριμία 15–20 λεπτών ή θα σας ενημερώσουμε μόλις ανοίξει ο πρώτος κύκλος μελέτης και ο χώρος επικοινωνίας μας. Χωρίς spam.",
+        join_eyebrow: "Συμμετοχή",
+        join_title: "Ξεκινήστε με μια συζήτηση",
+        join_body:
+          "Συγκροτούμε την ιδρυτική ομάδα για τον πρώτο κύκλο μελέτης και το πρώτο τεχνικό sprint. Αφήστε ένα σύντομο μήνυμα—είτε θέλετε να συνδιοργανώσετε, είτε να συμμετάσχετε, είτε απλώς να ενημερώνεστε.",
+        step1: "<strong>Επιλέξτε εστίαση</strong> — πείτε μας ποιος πυλώνας σας ενδιαφέρει και πού βρίσκεστε.",
+        step2: "<strong>Σύντομη γνωριμία</strong> — προαιρετική συζήτηση 15–20 λεπτών με την ιδρυτική ομάδα.",
+        step3: "<strong>Πρώτος πιλοτικός κύκλος</strong> — μικρή ομάδα ανάγνωσης ή τεχνικό sprint Σαββατοκύριακου.",
+        f_name: "Όνομα",
+        f_email: "Email",
+        f_pillar: "Κύριος Πυλώνας",
+        f_select_one: "Επιλέξτε ένα",
+        opt_tech: "Τεχνική Ασφάλεια ΤΝ",
+        opt_gov: "Διακυβέρνηση & Πολιτική ΤΝ",
+        opt_edu: "Εκπαίδευση & Κοινότητα",
+        opt_all: "Εξερεύνηση όλων των πυλώνων",
+        f_location: "Περιοχή",
+        f_select_loc: "Επιλέξτε περιοχή",
+        loc_athens: "Αθήνα",
+        loc_thess: "Θεσσαλονίκη",
+        loc_greece: "Άλλη περιοχή στην Ελλάδα",
+        loc_diaspora: "Ελληνική Διασπορά / Εξωτερικό",
+        f_involvement: "Πώς θα θέλατε να συμμετάσχετε;",
+        inv_cohort: "Συμμετοχή στον πρώτο κύκλο μελέτης",
+        inv_sprint: "Συνεργασία σε τεχνικό sprint / πείραμα",
+        inv_core: "Συνδιοργάνωση στην ιδρυτική ομάδα",
+        inv_updates: "Απλή ενημέρωση για μελλοντικές δράσεις",
+        f_note: "Υπόβαθρο ή ενδιαφέροντα (προαιρετικό)",
+        f_hint: "Μόνο ουσιαστικές ενημερώσεις. Τα στοιχεία σας δεν κοινοποιούνται.",
+        f_submit: "Εκδήλωση ενδιαφέροντος",
+        footer_copy: "AI Safety Greece · Ανεξάρτητη, μη εμπορική πρωτοβουλία κοινότητας",
+        footer_res: "Πόροι"
+      }
+    };
+
+    // Snapshot default English HTML so toggling back is exact
+    const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
+    translations.en = {};
+    i18nNodes.forEach((node) => {
+      const key = node.getAttribute("data-i18n");
+      if (!(key in translations.en)) {
+        translations.en[key] = node.innerHTML;
+      }
+    });
+
+    const placeholders = {
+      en: {
+        name: "Your name",
+        note: "Briefly share your background, research or policy interests, or a link (GitHub / LinkedIn / website)."
+      },
+      el: {
+        name: "Το όνομά σας",
+        note: "Μοιραστείτε σύντομα το υπόβαθρό σας, τα ερευνητικά ή θεσμικά σας ενδιαφέροντα, ή ένα link (GitHub / LinkedIn)."
+      }
+    };
+
+    let currentLang = "en";
+    const langBtns = Array.from(document.querySelectorAll(".lang-btn"));
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      i18nNodes.forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key] !== undefined) {
+          node.innerHTML = translations[lang][key];
+        }
+      });
+      document.getElementById("name").placeholder = placeholders[lang].name;
+      document.getElementById("note").placeholder = placeholders[lang].note;
+      langBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+    }
+
+    langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    // --- Interest form handler ---
+    const form = document.getElementById("interest-form");
+    const statusBox = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const actionUrl = (form.getAttribute("action") || "").trim();
+      const name = document.getElementById("name").value.trim();
+      const pillarSelect = document.getElementById("pillar");
+      const pillarLabel = pillarSelect.options[pillarSelect.selectedIndex].textContent;
+
+      if (!actionUrl) {
+        statusBox.textContent =
+          currentLang === "el"
+            ? `Ευχαριστούμε, ${name}. Το ενδιαφέρον σας για τον πυλώνα «${pillarLabel}» καταγράφηκε σε λειτουργία τοπικής προεπισκόπησης. Συνδέστε ένα endpoint Formspree ή Tally στο index.html για πραγματικές υποβολές.`
+            : `Thank you, ${name}. Your interest in ${pillarLabel} has been noted in local preview mode. Connect a Formspree or Tally endpoint in index.html to record live submissions.`;
+        statusBox.classList.add("visible");
+        form.reset();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === "el" ? "Αποστολή..." : "Sending...";
+
+      try {
+        const response = await fetch(actionUrl, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          statusBox.textContent =
+            currentLang === "el"
+              ? `Ευχαριστούμε, ${name}. Λάβαμε το μήνυμά σας και θα επικοινωνήσουμε σύντομα.`
+              : `Thank you, ${name}. We have received your note and will reach out soon.`;
+          statusBox.classList.add("visible");
+          form.reset();
+        } else {
+          statusBox.textContent =
+            currentLang === "el"
+              ? "Κάτι πήγε στραβά κατά την αποστολή. Παρακαλούμε δοκιμάστε ξανά σε λίγο."
+              : "Something went wrong while sending your response. Please try again shortly.";
+          statusBox.classList.add("visible");
+        }
+      } catch {
+        statusBox.textContent =
+          currentLang === "el"
+            ? "Σφάλμα δικτύου κατά την αποστολή. Παρακαλούμε δοκιμάστε ξανά σε λίγο."
+            : "Network error while sending your response. Please try again shortly.";
+        statusBox.classList.add("visible");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = translations[currentLang].f_submit;
+      }
+    });
+  </script>
+</body>
+</html>
